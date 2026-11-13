@@ -19,6 +19,7 @@ Guide: how to proceed with a new firmware version in order to identify changes, 
 | BMS v117.7 | `/20251010135647565eb2036.bin` | `BMS/VNSD_BMS_FW_Analysis_v117.7.md` | 540 (100% named) |
 | Control v149.2 | *(check path in Ghidra)* | `Control_FW/VNSD_Control_FW_Analysis_app_1492_0702_142136.md` | 1,623 (1,619 named, see Control_FW/VNSD_Control_FW_Function_Tracking_new.md) |
 | Micro/Inverter v116 | *(check path in Ghidra)* | `VNS_Micro_Inverter/VNSD_Micro_Inverter_FW_Analysis_vd_inv_app_0116.md` | 452 |
+| HMG-50 Control v158 (also v153, v155, v156, v158.1) | `/HMG50/Control/<archive file name>` | `Control_FW/HMG50_Control_FW_v158_Full_Analysis.md` | 838 (key functions named) |
 
 ---
 

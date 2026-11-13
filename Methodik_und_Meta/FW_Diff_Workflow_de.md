@@ -19,6 +19,7 @@ Anleitung: Wie bei einer neuen Firmware-Version vorgegangen wird, um Änderungen
 | BMS v117.7 | `/20251010135647565eb2036.bin` | `BMS/VNSD_BMS_FW_Analyse_v117.7_de.md` | 540 (100% benannt) |
 | Control v149.2 | *(Pfad in Ghidra prüfen)* | `Control_FW/VNSD_Control_FW_Analyse_app_1492_0702_142136_de.md` | 1.623 (1.619 benannt, s. Control_FW/VNSD_Control_FW_Function_Tracking_new_de.md) |
 | Micro/Inverter v116 | *(Pfad in Ghidra prüfen)* | `VNS_Micro_Inverter/VNSD_Micro_Inverter_FW_Analyse_vd_inv_app_0116_de.md` | 452 |
+| HMG-50 Control v158 (auch v153, v155, v156, v158.1) | `/HMG50/Control/<Archivdateiname>` | `Control_FW/HMG50_Control_FW_v158_Vollanalyse_de.md` | 838 (Schlüsselfunktionen benannt) |
 
 ---
 
