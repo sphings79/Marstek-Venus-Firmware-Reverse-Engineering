@@ -5,6 +5,7 @@
 **Status:** completed 2026-10-02. All statements were checked against the code of this image; open points are listed in §12.
 **Binary:** `151_control_VNSE3-0_ems_app_0151_0928_094421.bin` (archive `Marstek FW Archiv/firmwares/VNSE3-0/Control/151/`)
 **Reference:** Venus D Control v151 (`151_control_VNSD-0_ems_app_0151_0929_094333.bin`), see [VNSD_Control_FW_Analysis_ems_app_0151_0929_094333.md](VNSD_Control_FW_Analysis_ems_app_0151_0929_094333.md); second relative: [VNSA_Control_FW_v1509_Full_Analysis.md](VNSA_Control_FW_v1509_Full_Analysis.md)
+**Successor:** E3 Control v401 ([VNSE3_Control_FW_v401_Full_Analysis.md](VNSE3_Control_FW_v401_Full_Analysis.md)), diff [VNSE3_Control_Diff_v151_v401.md](VNSE3_Control_Diff_v151_v401.md) (v151 → v401, name-paired and complete)
 **Ghidra:** `/VNSE3/Control/Control_151_VNSE3-0_ems_app_0151_0928_094421.bin` (project `Marstek_Venus`)
 **Decompilation:** `Dekompilate/VNSE3_Control_v151/` (local only, not in the repo): 1927 functions, 0 decompilation failures, + `listing/` (flash listing, `globals_and_registers.txt`)
 **Modbus descriptor table:** [../Modbus_RS485_TCP/VNSE3_Descriptor_Table_Decoded_v151.csv](../Modbus_RS485_TCP/VNSE3_Descriptor_Table_Decoded_v151.csv)
