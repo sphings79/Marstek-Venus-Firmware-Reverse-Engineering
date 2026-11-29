@@ -43,6 +43,11 @@ liefert dafür eine Adresse, hinter der kein Modbus horcht.
 Der DHCP-Hostname der LAN-Seite lautet wörtlich `CH395` — im UniFi-Controller direkt ablesbar
 und damit ein brauchbarer Filter, falls jemand eine DHCP-basierte Erkennung bauen will.
 
+Community-Berichte (Venus A, Forum-Thread, März 2026) nennen als Anfang der Geräte-MAC den
+Hersteller-OUI `DC:32:62`. Das ist ein Herstellerpräfix, keine Geräteadresse, und wurde nicht
+durch einen eigenen Mitschnitt verifiziert; zusammen mit dem Hostnamen `CH395` ein zweiter
+DHCP-/ARP-Filter.
+
 Die im Beacon transportierte MAC `aa:bb:cc:dd:ee:01` teilt sich den OUI-Block `aa:bb:cc` mit
 der WLAN-MAC. Die Nutzlast stammt also vom Funkmodul, wird aber über das gerade aktive
 Interface verschickt — bei gestecktem Kabel über den CH395.
