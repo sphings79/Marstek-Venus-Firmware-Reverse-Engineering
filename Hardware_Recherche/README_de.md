@@ -34,6 +34,7 @@ liegen in `Control_FW/`, `VNS_Micro_Inverter/`, `BMS/`.
   Im Video eingeblendete Bauteile: Infineon BSC026N08NS5 (80 V MOSFET), Silan SVS60R190 (600 V MOSFET).
 - Die beiden PNG-Dateien sind Screenshots aus diesem Video (liegen nur im privaten Repo).
 - Eigene Fotos der **BMS-Platine** des Venus A (`13S50AH_BMS_V1.1 venus A`, nicht vergossen, MCU Nations N32G455VEL7, AFE Sinowealth SH36735, unbestückte UART-/SWD-Leiste J3/J2; dazu CAN-Stecker des Kopfteils und 12-poliger Pack-Gehäusestecker, insgesamt 43 Fotos): `Hardware_Recherche/Marstek Venus A/` – siehe [VNSA_BMS_Board_Fotos_de.md](Marstek%20Venus%20A/VNSA_BMS_Board_Fotos_de.md).
+- Venus-A-**Control-Platine** (Kopfteil): Bauteil-Aufdrucke in [VNSA_Control_Board_Parts_de.md](Marstek%20Venus%20A/VNSA_Control_Board_Parts_de.md), mit Beobachtungen an einem zweiten Gerät (CAN-Isolator der MCU ist U62, nicht U48); Stecker J14/J15/J16/J18/J19, LED-Panel-Stecker und MCU-Pinbelegung in [VNSA_Control_Board_Connectors_de.md](Marstek%20Venus%20A/VNSA_Control_Board_Connectors_de.md).
 - `Hardware_Recherche/Teardown_Fotos/*_findings.md` – Suchprotokolle der drei Such-Durchläufe (enthalten die veraltete Annahme „STM32F3“ für das Control).
 
 ## Zulassungsunterlagen (`Zertifikate/`)
