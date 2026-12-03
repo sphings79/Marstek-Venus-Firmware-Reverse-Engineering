@@ -50,7 +50,7 @@ Hinweise:
 - **J18** ist die AT-Strecke zwischen U53 und dem FC41D (UART6, 115200 Baud).
 - **J14** liegt auf der Busseite eines CAN-Isolators. Sein GND ist deshalb nicht das GND der Control-Platine (vom Isolator her zu erwarten, nicht gemessen);
   ein CAN-Adapter an J14 gehört an J14 GND. An welchen Isolator J14 angeschlossen ist (U62, U48 oder beide), ist nicht verfolgt.
-  Der CAN-Isolator von U53 ist U62, nicht U48 (siehe Bauteilliste).
+  Der CAN-Isolator von U53 ist U62, nicht U48 (siehe Bauteilliste). Busbeobachtung an U62: [VNSA_CAN_Bus_Feldbeobachtung_de.md](../../CAN_Bus/VNSA_CAN_Bus_Feldbeobachtung_de.md).
 
 ## MCU-Pins (U53)
 

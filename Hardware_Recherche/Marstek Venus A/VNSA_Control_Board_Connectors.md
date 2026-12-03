@@ -50,7 +50,7 @@ Notes:
 - **J18** is the AT link between U53 and the FC41D (UART6, 115200 baud).
 - **J14** sits on the bus side of a CAN isolator. Its GND is therefore not the GND of the control board (expected from the isolator, not measured);
   a CAN adapter at J14 belongs on J14 GND. Which isolator J14 is wired to (U62, U48 or both) has not been traced.
-  The CAN isolator of U53 is U62, not U48 (see the parts list).
+  The CAN isolator of U53 is U62, not U48 (see the parts list). Bus observation at U62: [VNSA_CAN_Bus_Field_Observation.md](../../CAN_Bus/VNSA_CAN_Bus_Field_Observation.md).
 
 ## MCU pins (U53)
 
