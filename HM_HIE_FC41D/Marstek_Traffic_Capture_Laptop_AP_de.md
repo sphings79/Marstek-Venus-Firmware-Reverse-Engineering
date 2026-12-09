@@ -1,6 +1,6 @@
 # Marstek-Traffic dauerhaft mitschneiden — Laptop als WLAN-Access-Point
 
-> 🇬🇧 English version: [Marstek_Traffic_Capture_Laptop_AP_de.md](Marstek_Traffic_Capture_Laptop_AP_de.md)
+> 🇬🇧 English version: [Marstek_Traffic_Capture_Laptop_AP.md](Marstek_Traffic_Capture_Laptop_AP.md)
 
 **Ziel:** Der Marstek verbindet sich mit einem alten Laptop (eigener WLAN-AP), der Laptop reicht
 ins Internet weiter und schneidet allen Verkehr **tageweise rotierend** mit. Läuft wochenlang

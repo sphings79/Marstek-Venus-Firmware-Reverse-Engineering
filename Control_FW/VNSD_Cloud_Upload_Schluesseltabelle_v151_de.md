@@ -8,6 +8,8 @@ Das ergaenzt `VNSD_Cloud_Upload_Payload_v150_de.md`, deren Liste „Noch nicht z
 
 Vergleich der Schluesselquellen ueber alle zehn dekompilierten Control-Versionen: [Cloud_Upload_Schluessel_Quellen_Versionsvergleich_de.md](Cloud_Upload_Schluessel_Quellen_Versionsvergleich_de.md)
 
+Welche dieser Werte auch per Modbus, MQTT, BLE oder lokaler API lesbar sind: [VNSD_Wert_Zugriffsmatrix_v151_de.md](VNSD_Wert_Zugriffsmatrix_v151_de.md).
+
 ## 1. Zusammenfassung
 
 - Der Upload ist **ein einziges `sprintf`** in `Cloud_UploadTelemetryData` (0x0801B460). Jedes Argument ist eine Kopie einer benannten Live-Variable oder eines Feldes eines Telemetrie-Datensatzes, die Bedeutung eines Schluessels folgt also aus seiner Quellvariable. Kein Schluessel musste aus seinem Wert geraten werden.

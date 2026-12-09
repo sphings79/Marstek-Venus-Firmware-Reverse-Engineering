@@ -1,8 +1,12 @@
 # BLE ↔ Modbus Cross-Reference
 
-> 🇬🇧 English version: [VNSD_BLE_Modbus_CrossReference_de.md](VNSD_BLE_Modbus_CrossReference_de.md)
+> 🇬🇧 English version: [VNSD_BLE_Modbus_CrossReference.md](VNSD_BLE_Modbus_CrossReference.md)
 
 Systematischer Abgleich zwischen dem BLE-Protokoll (marstek-venus-monitor) und den Modbus TCP Registern.
+
+> **Korrektur 2026-11-29:** Die Aussage, BLE `0x28` steuere Modbus TCP, war falsch, ebenso der Eintrag zu `parallelMode` und die
+> Annahme, SOH gebe es nur per BLE. Die Adressen unten bleiben die von v148. Aktueller Überblick (v151):
+> [Zugriffsmatrix](../Control_FW/VNSD_Wert_Zugriffsmatrix_v151_de.md).
 
 ## Methodik
 
@@ -81,8 +85,9 @@ Diese Felder existieren im BLE-Protokoll, haben aber kein bekanntes Modbus-Äqui
 | powerRating | 0x03 | u16 | 0x2000012F | — | Nennleistung in W |
 | detectedCtType | 0x03 | u8 | Config+0x68 | — | CT-Meter-Typ (0=none, 3=HME-4, 4=Shelly Pro EM, ...) |
 | batteryPhasePos | 0x03 | u8 | Config+0x69 | — | Batterie-Phasenposition (1=A, 2=B, 3=C) |
-| parallelMode | 0x03 | u8 | Config+0x67 | — | Parallelbetrieb (0/1) |
-| localApiEnabled | 0x03 | u8 | Config+0x71 | 0x371 | Lokale API aktiv (0/1) — steuert Modbus TCP! |
+| parallelMode | 0x03 | u8 | Config+0x6A (v151) | — | Parallelbetrieb (0/1/2) |
+| meterSumMode | 0x03 | u8 | Config+0x67 | 0x367 | Regelung auf die Zählersumme (0/1) |
+| localApiEnabled | 0x03 | u8 | Config+0x71 | 0x371 | Lokale API aktiv (0/1): die UDP-JSON-RPC-API, nicht Modbus TCP |
 | apiPort | 0x03 | u16 | Config+0x72 | 0x372 | API-Port (Standard: 502) |
 | batteryPackCount | 0x03 | u8 | Pack+0x0C (filtered) | — | Anzahl erkannter Batterie-Packs |
 | installedPackMask | 0x03 | u8 | Pack+0x08 (bool) | — | Bitmask installierter Packs |
@@ -90,7 +95,7 @@ Diese Felder existieren im BLE-Protokoll, haben aber kein bekanntes Modbus-Äqui
 | userWorkMode | 0x03 | u8 | Config+0x01 | — | Vom Benutzer gewählter Modus |
 | autoWorkModeChange | 0x03 | u8 | Config+0x66 | — | Automatischer Moduswechsel (0/1) |
 | httpServerType | 0x03 | u8 | DAT_0800b3b0+0x60 | 0x441 | Cloud-Server Subdomain (0-4) |
-| stateOfHealth | 0x14 | u16 | — | — | SOH in % (nur BLE, nicht Modbus?) |
+| stateOfHealth | 0x14 | u16 | — | — | SOH in %, kein Modbus-Register; auch im Cloud-Upload (`soh`) und per MQTT (`b_soh`) |
 
 ## WorkMode Enum (aus BLE-Tool, FW-verifiziert)
 
@@ -105,13 +110,13 @@ Diese Felder existieren im BLE-Protokoll, haben aber kein bekanntes Modbus-Äqui
 | 6 | Grid Export | Netz-Export |
 | 7 | Schedule/TOU | Zeitplan/Time-of-Use |
 
-## Wichtige Erkenntnis: BLE cmd 0x28 steuert Modbus TCP
+## BLE cmd 0x28 steuert die lokale UDP-API
 
-Der BLE-Befehl 0x28 aktiviert/deaktiviert die lokale Modbus TCP API und setzt den Port:
+Der BLE-Befehl 0x28 aktiviert/deaktiviert die lokale API (**UDP JSON-RPC**) und setzt ihren Port:
 - Byte 4: Enable (0/1) → SRAM Config+0x71, EEPROM 0x371
 - Bytes 5-6: Port (u16 LE) → SRAM Config+0x72, EEPROM 0x372
 
-Dies bestätigt, dass die Modbus TCP Schnittstelle über BLE steuerbar ist.
+Modbus TCP wird damit **nicht** geschaltet (siehe [BLE-Command-Map](VNSD_BLE_Command_Map_v150_de.md)).
 
 ## Register-Kandidaten für unbekannte Scan-Werte
 

@@ -1,6 +1,6 @@
 # Marstek Venus A/E Teardown-Bildsuche — Ergebnisse
 
-> 🇬🇧 English version: [venus_ae_findings_de.md](venus_ae_findings_de.md)
+> 🇬🇧 English version: [venus_ae_findings.md](venus_ae_findings.md)
 
 **Datum:** 2026-09-30  
 **Suchstrategie:** Web, GitHub, Foren (DE/EN/CN), YouTube, Bilibili

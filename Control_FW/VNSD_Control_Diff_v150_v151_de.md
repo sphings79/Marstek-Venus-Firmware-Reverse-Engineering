@@ -1,6 +1,6 @@
 # Diff-Tabelle Control v150 → v151 (Venus D)
 
-> 🇬🇧 English version: [VNSD_Control_Diff_v150_v151_de.md](VNSD_Control_Diff_v150_v151_de.md)
+> 🇬🇧 English version: [VNSD_Control_Diff_v150_v151.md](VNSD_Control_Diff_v150_v151.md)
 
 **Stand:** 2026-09-30. Beide Images mit korrekter Basis 0x08004800 in Ghidra, vollständig benannt.
 Adressen: v150 → v151. Changelog-Nummern siehe Hauptdoku §7.

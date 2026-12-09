@@ -1,6 +1,6 @@
 # Modbus-Descriptor-Tabelle — Diff v150 ↔ v151
 
-> 🇬🇧 English version: [VNSD_Descriptor_Table_Diff_v150_vs_v151_de.md](VNSD_Descriptor_Table_Diff_v150_vs_v151_de.md)
+> 🇬🇧 English version: [VNSD_Descriptor_Table_Diff_v150_vs_v151.md](VNSD_Descriptor_Table_Diff_v150_vs_v151.md)
 
 **Gerät:** Marstek Venus D (VNSD-0), Control-Firmware
 **Stand:** 2026-09-29

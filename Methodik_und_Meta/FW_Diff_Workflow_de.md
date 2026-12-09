@@ -1,6 +1,6 @@
 # Marstek Venus — Firmware-Diff-Workflow
 
-> 🇬🇧 English version: [FW_Diff_Workflow_de.md](FW_Diff_Workflow_de.md)
+> 🇬🇧 English version: [FW_Diff_Workflow.md](FW_Diff_Workflow.md)
 
 Anleitung: Wie bei einer neuen Firmware-Version vorgegangen wird, um Änderungen zu identifizieren, Labels zu übertragen und die Dokumentation zu aktualisieren.
 

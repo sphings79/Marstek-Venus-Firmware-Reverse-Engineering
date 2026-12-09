@@ -1,6 +1,6 @@
 # Register 46500–46544: 15 Strukturen à 8 Byte, EEPROM-persistent, CAN-weitergereicht
 
-> 🇬🇧 English version: [VNSD_Write_Register_46500_Block_v150_de.md](VNSD_Write_Register_46500_Block_v150_de.md)
+> 🇬🇧 English version: [VNSD_Write_Register_46500_Block_v150.md](VNSD_Write_Register_46500_Block_v150.md)
 
 **Datum:** 22. August 2026
 **Firmware:** Control v150, `Write_Handler` @ `0x08051D14`

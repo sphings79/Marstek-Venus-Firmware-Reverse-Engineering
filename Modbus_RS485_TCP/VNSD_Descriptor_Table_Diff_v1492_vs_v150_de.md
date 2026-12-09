@@ -1,6 +1,6 @@
 # Descriptor-Tabelle: Diff v149.2 → v150 (Marstek Venus D, Control-FW)
 
-> 🇬🇧 English version: [VNSD_Descriptor_Table_Diff_v1492_vs_v150_de.md](VNSD_Descriptor_Table_Diff_v1492_vs_v150_de.md)
+> 🇬🇧 English version: [VNSD_Descriptor_Table_Diff_v1492_vs_v150.md](VNSD_Descriptor_Table_Diff_v1492_vs_v150.md)
 
 Quellen:
 - `VNSD-0_app_1492_0702_142136.bin` (v149.2) → `VNSD_Descriptor_Table_Decoded_app_1492.csv`

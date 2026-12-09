@@ -1,6 +1,6 @@
 # Diff-Tabelle Micro v115 → v116 (Venus D)
 
-> 🇬🇧 English version: [VNSD_Micro_Diff_v115_v116_de.md](VNSD_Micro_Diff_v115_v116_de.md)
+> 🇬🇧 English version: [VNSD_Micro_Diff_v115_v116.md](VNSD_Micro_Diff_v115_v116.md)
 
 **Stand:** 2026-09-30.
 

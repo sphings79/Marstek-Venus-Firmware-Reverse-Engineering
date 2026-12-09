@@ -1,6 +1,6 @@
 # Venus D — BMS 118: Pack-Rotation, Untergrenze und Lade-Taper
 
-> 🇬🇧 English version: [VNSD_BMS_Pack_Rotation_Taper_v118_de.md](VNSD_BMS_Pack_Rotation_Taper_v118_de.md)
+> 🇬🇧 English version: [VNSD_BMS_Pack_Rotation_Taper_v118.md](VNSD_BMS_Pack_Rotation_Taper_v118.md)
 
 > **Hinweis (2026-09-30):** Flash-Adressen in diesem Dokument stammen aus der alten Analyse mit falscher Basisadresse (0x2800 zu niedrig). Ladegrenzen und Stromtabelle mit korrekten Adressen: [VNSD_Ladegrenzen_Ladeleistung_de.md](VNSD_Ladegrenzen_Ladeleistung_de.md), Gesamtanalyse: [VNSD_BMS_FW_v118_Vollanalyse_de.md](VNSD_BMS_FW_v118_Vollanalyse_de.md).
 

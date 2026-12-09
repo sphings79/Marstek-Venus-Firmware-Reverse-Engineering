@@ -1,11 +1,16 @@
 # BLE-Command-Map — Marstek Venus (Control FW v150)
 
-> 🇬🇧 English version: [VNSD_BLE_Command_Map_v150_de.md](VNSD_BLE_Command_Map_v150_de.md)
+> 🇬🇧 English version: [VNSD_BLE_Command_Map_v150.md](VNSD_BLE_Command_Map_v150.md)
 
 > **Quelle:** `BLE_Cmd_Dispatch` @0x08007F20 (v150), sauber dekompiliert.
 > Der Bereich war in Ghidra nicht als Funktion erschlossen → per `create-function`
 > definiert, danach löst der Decompiler den Switch auf. **Command-ID = Byte[3]** des Pakets.
 > **Stand:** 2026-08-14
+
+> **Korrektur 2026-11-29:** Die Zeilen 0x05, 0x12, 0x19, 0x1E, 0x22, 0x25 und 0x26 wurden anhand des Codes neu geschrieben (Handler in
+> v150 und v151 geprüft; die Verwendung der Werte in v151 verfolgt). 0x05 stand als Info-Block und 0x12 als „EEPROM clear“ da.
+> Das MQTT-Kommando `cd=18` setzt dieselben Werte mit den in den Zeilen genannten Parser-Schlüsseln. Überblick über alle Wege:
+> [Zugriffsmatrix](../Control_FW/VNSD_Wert_Zugriffsmatrix_v151_de.md).
 
 ## Paketformat
 
@@ -33,7 +38,7 @@
 | 0x02 | Set server type (Cloud-Server 0–4) | u8 | ? | ❌ |
 | 0x03 | Get work status info (STATE) | – (read) | 📖 | ✓ |
 | 0x04 | Device info | – (read) | 📖 | ✓ |
-| 0x05 | Info-Block (resp 0x20) | – | 📖 | ❌ |
+| 0x05 | **WLAN-Zugangsdaten setzen** (Antwort 0x20 Bytes = gespeicherte SSID) | SSID `<.,.>` Passwort (SSID < 32, Passwort < 64 Zeichen) | ✓ | ❌ |
 | 0x06 | Factory reset | u8 (1/2/3) | ✓ | ✓ |
 | 0x08 | Read wifi name | – (read) | 📖 | ❌ |
 | 0x09 | Set work mode / economy | u8 mode (+Slot-Daten bei mode=1, economy bei =5) | ✓ | ✓ |
@@ -45,27 +50,27 @@
 | 0x0F | Set EPS/backup enable | u8 (0/1, EEPROM 0x300) | ✓ | ✓ |
 | 0x10 | OTA start | magic + u8 | ✓ | (OTA) |
 | 0x11 | Query modem version (AT+QVERSION) | magic | 📖 | ❌ |
-| 0x12 | EEPROM clear | magic | ✓ | ❌ |
+| 0x12 | **TLS-Zertifikate im Funkmodul löschen** (CA, User Cert, User Key) | magic 0A 0B 0C | ✓ | ❌ |
 | 0x13 | Get err code info | – (read) | 📖 | ❌ |
 | 0x14 | Get bms data info | – (read) | 📖 | (0x42 im Tool) |
 | 0x15 | **Geräte-Leistungsklasse 800/2200/2500** (Config_Write_U16, EEPROM 0x90/0x204, klemmt Zeitpläne bei 800) | u16 ∈ {800, 2200, 2500} | ✓ | ✓ |
 | 0x16 | **Max charge power** (EEPROM 0x202, 300–2500 W) | u16 W | ✓ | ✓ |
 | 0x17 | **Max discharge power** (EEPROM 0x204, 0–2500 W) | u16 W | ✓ | ✓ |
 | 0x18 | CT type (Meter) | u8 | ✓ | ✓ |
-| 0x19 | CT mode | u8 (EEPROM 0x367) | ✓ | ✓ |
+| 0x19 | Zähler-Summenmodus (Parser-Schlüssel `dchrg`: Regelung auf die Zählersumme statt auf eine Phase) | u8 0/1 (EEPROM 0x367) | ✓ | ✓ |
 | 0x1A | CT readings | – (read) | 📖 | ✓ |
 | 0x1B | Set url port / OTA-URL | subcmd + Daten | ? | ❌ |
 | 0x1C | Get event log info | – (read) | 📖 | ❌ |
 | 0x1D | Phase autodetection | – | ✓ | ✓ |
-| 0x1E | Config U8 | u8 | ? | ❌ |
+| 0x1E | Phasenposition der Batterie (Parser-Schlüssel `rechrg_seq`) | u8 0–4 (EEPROM 0x369) | ✓ | ❌ |
 | 0x1F | Info active upgrade | magic | 📖 | ❌ |
 | 0x20 | **Set parallel machine** | magic + u8 (0/1/2) | ✓ | ❌ |
 | 0x21 | **Set/Read meter IP** | 0x0A=set+string / 0x0B=read (EEPROM 0x3500) | ⚠ | ❌ |
-| 0x22 | Config Byte 0x36b | u8 | ? | ❌ |
+| 0x22 | Profil der Regelgeschwindigkeit (Parser-Schlüssel `ctrl_rate`) | u8 0–2 (EEPROM 0x36b) | ✓ | ❌ |
 | 0x23 | **Set generator enable/disable** | u8 (0/1) | ⚠ | ❌ |
 | 0x24 | VID read | subcmd | 📖 | ❌ |
-| 0x25 | Config U16 0x36e | u16 (BE) | ? | ❌ |
-| 0x26 | Config capacity factor | u8 | ? | ❌ |
+| 0x25 | UDP-Port des Zählers (Parser-Schlüssel `shelly_port`) | u16 BE (EEPROM 0x36d Marker, 0x36e) | ✓ | ❌ |
+| 0x26 | Regelanteil (Parser-Schlüssel `ctrl_ratio`) | u8 30–100 % (EEPROM 0x370) | ✓ | ❌ |
 | 0x27 | Power-Daten-Batch | u8 count | 📖 | ❌ |
 | 0x28 | **Set local API enable + port** (Local API = UDP JSON-RPC, **NICHT** Modbus TCP; EEPROM 0x371/0x372) | u8 enable + u16 port | ✓ | ✓ |
 | 0x29 | **PEAK SHAVING** | u8 peak_state + int16 power(W) | ✓ | ✓ |
@@ -131,4 +136,4 @@ case 0x55:
 
 **Bewusst nicht integriert (greifen nicht, s. o.):** 0x0E Auto-Moduswechsel · 0x21 Meter-IP · 0x23 Generator
 
-**Noch offen / niedrige Prio:** 0x20 Parallelbetrieb (greift, aber Nischen-Setup), diverse Dev-/Config-Befehle (0x0C, 0x1B, 0x1E, 0x22, 0x25, 0x26, 0x40, 0x43, 0x5A) — unverifiziert.
+**Noch offen / niedrige Prio:** 0x20 Parallelbetrieb (greift, aber Nischen-Setup), diverse Dev-/Config-Befehle (0x0C, 0x1B, 0x40, 0x43, 0x5A) — unverifiziert.

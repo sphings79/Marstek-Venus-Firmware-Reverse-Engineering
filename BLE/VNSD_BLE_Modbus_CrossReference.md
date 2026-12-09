@@ -4,6 +4,10 @@
 
 Systematic reconciliation between the BLE protocol (marstek-venus-monitor) and the Modbus TCP registers.
 
+> **Correction 2026-11-29:** The statement that BLE `0x28` controls Modbus TCP was wrong, as were the entry for `parallelMode`
+> and the assumption that SOH is BLE only. The addresses below stay those of v148. Current overview (v151):
+> [value access matrix](../Control_FW/VNSD_Value_Access_Matrix_v151.md).
+
 ## Methodology
 
 1. Decompiled the BLE RuntimeInfo builder (FUN_0800af78) in the Control FW
@@ -81,8 +85,9 @@ These fields exist in the BLE protocol but have no known Modbus equivalent. They
 | powerRating | 0x03 | u16 | 0x2000012F | — | Rated power in W |
 | detectedCtType | 0x03 | u8 | Config+0x68 | — | CT meter type (0=none, 3=HME-4, 4=Shelly Pro EM, ...) |
 | batteryPhasePos | 0x03 | u8 | Config+0x69 | — | Battery phase position (1=A, 2=B, 3=C) |
-| parallelMode | 0x03 | u8 | Config+0x67 | — | Parallel operation (0/1) |
-| localApiEnabled | 0x03 | u8 | Config+0x71 | 0x371 | Local API active (0/1) — controls Modbus TCP! |
+| parallelMode | 0x03 | u8 | Config+0x6A (v151) | — | Parallel operation (0/1/2) |
+| meterSumMode | 0x03 | u8 | Config+0x67 | 0x367 | Control on the meter total (0/1) |
+| localApiEnabled | 0x03 | u8 | Config+0x71 | 0x371 | Local API active (0/1): the UDP JSON-RPC API, not Modbus TCP |
 | apiPort | 0x03 | u16 | Config+0x72 | 0x372 | API port (default: 502) |
 | batteryPackCount | 0x03 | u8 | Pack+0x0C (filtered) | — | Number of detected battery packs |
 | installedPackMask | 0x03 | u8 | Pack+0x08 (bool) | — | Bitmask of installed packs |
@@ -90,7 +95,7 @@ These fields exist in the BLE protocol but have no known Modbus equivalent. They
 | userWorkMode | 0x03 | u8 | Config+0x01 | — | Mode selected by the user |
 | autoWorkModeChange | 0x03 | u8 | Config+0x66 | — | Automatic mode change (0/1) |
 | httpServerType | 0x03 | u8 | DAT_0800b3b0+0x60 | 0x441 | Cloud server subdomain (0-4) |
-| stateOfHealth | 0x14 | u16 | — | — | SOH in % (BLE only, not Modbus?) |
+| stateOfHealth | 0x14 | u16 | — | — | SOH in %, no Modbus register; also in the cloud upload (`soh`) and over MQTT (`b_soh`) |
 
 ## WorkMode enum (from the BLE tool, FW-verified)
 
@@ -105,13 +110,13 @@ These fields exist in the BLE protocol but have no known Modbus equivalent. They
 | 6 | Grid Export | Grid export |
 | 7 | Schedule/TOU | Schedule/time-of-use |
 
-## Key finding: BLE cmd 0x28 controls Modbus TCP
+## BLE cmd 0x28 controls the local UDP API
 
-The BLE command 0x28 enables/disables the local Modbus TCP API and sets the port:
+The BLE command 0x28 enables/disables the local API (**UDP JSON-RPC**) and sets its port:
 - Byte 4: Enable (0/1) → SRAM Config+0x71, EEPROM 0x371
 - Bytes 5-6: Port (u16 LE) → SRAM Config+0x72, EEPROM 0x372
 
-This confirms that the Modbus TCP interface can be controlled via BLE.
+It does **not** switch Modbus TCP (see the [BLE command map](VNSD_BLE_Command_Map_v150.md)).
 
 ## Register candidates for unknown scan values
 

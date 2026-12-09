@@ -1,6 +1,6 @@
 # Diff-Tabelle Control v149 → v149.2 (Venus D)
 
-> 🇬🇧 English version: [VNSD_Control_Diff_v149_v1492_de.md](VNSD_Control_Diff_v149_v1492_de.md)
+> 🇬🇧 English version: [VNSD_Control_Diff_v149_v1492.md](VNSD_Control_Diff_v149_v1492.md)
 
 **Stand:** 2026-09-30. Beide Images mit korrekter Basis 0x08004800 in Ghidra, 100 % benannt (0 `FUN_`, 100 % Byte-Coverage).
 Adressen: v149 → v149.2. Funktionspaare über gleiche Namen (1931), instruktionsweise (LCS) verglichen: **58 geändert**

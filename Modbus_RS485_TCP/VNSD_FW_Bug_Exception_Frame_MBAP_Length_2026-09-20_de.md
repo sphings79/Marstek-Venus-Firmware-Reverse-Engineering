@@ -1,6 +1,6 @@
 # FW-Bug: Exception-Frame deklariert eine Länge zu viel (MBAP off-by-one)
 
-> 🇬🇧 English version: [VNSD_FW_Bug_Exception_Frame_MBAP_Length_2026-09-20_de.md](VNSD_FW_Bug_Exception_Frame_MBAP_Length_2026-09-20_de.md)
+> 🇬🇧 English version: [VNSD_FW_Bug_Exception_Frame_MBAP_Length_2026-09-20.md](VNSD_FW_Bug_Exception_Frame_MBAP_Length_2026-09-20.md)
 
 **Gerät:** Marstek Venus D (VNSD-0), Nations N32G45x (Cortex-M4F) — nicht AT32F403A, siehe Abschnitt 10
 **Firmware:** Control/EMS **v150** (`VNSD-0_app_0150_0805_115146.bin`)

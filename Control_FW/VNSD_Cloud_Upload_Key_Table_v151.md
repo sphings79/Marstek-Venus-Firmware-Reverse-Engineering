@@ -8,6 +8,8 @@ This completes `VNSD_Cloud_Upload_Payload_v150.md`, whose "Not yet assigned" lis
 
 Comparison of the key sources across all ten decompiled control versions: [Cloud_Upload_Key_Sources_Version_Comparison.md](Cloud_Upload_Key_Sources_Version_Comparison.md)
 
+Which of these values can also be read over Modbus, MQTT, BLE or the local API: [VNSD_Value_Access_Matrix_v151.md](VNSD_Value_Access_Matrix_v151.md).
+
 ## 1. Summary
 
 - The upload is **one `sprintf`** in `Cloud_UploadTelemetryData` (0x0801B460). Every argument is a copy of a named live variable or a field of a telemetry record, so the meaning of a key follows from its source variable. No key had to be guessed from its value.

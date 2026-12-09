@@ -1,6 +1,6 @@
 # VNSD FC41D – Software-Stack des Moduls (aus Ghidra-Analyse 202512040647 / 202409090159)
 
-> 🇬🇧 English version: [VNSD_FC41D_Software_Stack_de.md](VNSD_FC41D_Software_Stack_de.md)
+> 🇬🇧 English version: [VNSD_FC41D_Software_Stack.md](VNSD_FC41D_Software_Stack.md)
 
 Quectel FC41D (Beken BK7231N, ARM968E-S). Es gibt keine Symbole; alle Namen stammen aus Log-/Assert-Strings,
 Konstanten (z. B. mbedTLS-Fehlercodes), Struct-Layouts und Aufrufbeziehungen. Zweifelhafte Namen tragen im

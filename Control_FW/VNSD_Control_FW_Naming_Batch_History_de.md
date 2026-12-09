@@ -1,6 +1,6 @@
 # Control FW — Namensvergabe: Prozess-Historie & Lektionen
 
-> 🇬🇧 English version: [VNSD_Control_FW_Naming_Batch_History_de.md](VNSD_Control_FW_Naming_Batch_History_de.md)
+> 🇬🇧 English version: [VNSD_Control_FW_Naming_Batch_History.md](VNSD_Control_FW_Naming_Batch_History.md)
 
 Archiv der Batch-für-Batch-Vorgehensnotizen aus dem inzwischen gelöschten `Control_FW_Function_Tracking.md`
 (chronologisches Batch-Log). Die reinen Adresse→Name-Daten sind vollständig und aktueller in

@@ -7,6 +7,11 @@
 > after which the decompiler resolves the switch. **Command ID = Byte[3]** of the packet.
 > **Status:** 2026-08-14
 
+> **Correction 2026-11-29:** rows 0x05, 0x12, 0x19, 0x1E, 0x22, 0x25 and 0x26 were rewritten from the code (handlers checked in
+> v150 and v151; the consumers of the values were traced in v151). 0x05 had been listed as an info block and 0x12 as "EEPROM clear".
+> The MQTT command `cd=18` sets the same values with the parser keys named in the rows. Overview of all channels:
+> [value access matrix](../Control_FW/VNSD_Value_Access_Matrix_v151.md).
+
 ## Packet format
 
 ```
@@ -33,7 +38,7 @@
 | 0x02 | Set server type (cloud server 0–4) | u8 | ? | ❌ |
 | 0x03 | Get work status info (STATE) | – (read) | 📖 | ✓ |
 | 0x04 | Device info | – (read) | 📖 | ✓ |
-| 0x05 | Info block (resp 0x20) | – | 📖 | ❌ |
+| 0x05 | **Set Wi-Fi credentials** (reply 0x20 bytes = stored SSID) | SSID `<.,.>` password (SSID < 32, password < 64 characters) | ✓ | ❌ |
 | 0x06 | Factory reset | u8 (1/2/3) | ✓ | ✓ |
 | 0x08 | Read wifi name | – (read) | 📖 | ❌ |
 | 0x09 | Set work mode / economy | u8 mode (+ slot data for mode=1, economy for =5) | ✓ | ✓ |
@@ -45,27 +50,27 @@
 | 0x0F | Set EPS/backup enable | u8 (0/1, EEPROM 0x300) | ✓ | ✓ |
 | 0x10 | OTA start | magic + u8 | ✓ | (OTA) |
 | 0x11 | Query modem version (AT+QVERSION) | magic | 📖 | ❌ |
-| 0x12 | EEPROM clear | magic | ✓ | ❌ |
+| 0x12 | **Delete the TLS certificates** in the radio module (CA, user cert, user key) | magic 0A 0B 0C | ✓ | ❌ |
 | 0x13 | Get err code info | – (read) | 📖 | ❌ |
 | 0x14 | Get bms data info | – (read) | 📖 | (0x42 in the tool) |
 | 0x15 | **Device power class 800/2200/2500** (Config_Write_U16, EEPROM 0x90/0x204, clamps schedules at 800) | u16 ∈ {800, 2200, 2500} | ✓ | ✓ |
 | 0x16 | **Max charge power** (EEPROM 0x202, 300–2500 W) | u16 W | ✓ | ✓ |
 | 0x17 | **Max discharge power** (EEPROM 0x204, 0–2500 W) | u16 W | ✓ | ✓ |
 | 0x18 | CT type (meter) | u8 | ✓ | ✓ |
-| 0x19 | CT mode | u8 (EEPROM 0x367) | ✓ | ✓ |
+| 0x19 | Meter sum mode (parser key `dchrg`: control on the meter total instead of one phase) | u8 0/1 (EEPROM 0x367) | ✓ | ✓ |
 | 0x1A | CT readings | – (read) | 📖 | ✓ |
 | 0x1B | Set url port / OTA URL | subcmd + data | ? | ❌ |
 | 0x1C | Get event log info | – (read) | 📖 | ❌ |
 | 0x1D | Phase autodetection | – | ✓ | ✓ |
-| 0x1E | Config U8 | u8 | ? | ❌ |
+| 0x1E | Battery phase position (parser key `rechrg_seq`) | u8 0–4 (EEPROM 0x369) | ✓ | ❌ |
 | 0x1F | Info active upgrade | magic | 📖 | ❌ |
 | 0x20 | **Set parallel machine** | magic + u8 (0/1/2) | ✓ | ❌ |
 | 0x21 | **Set/Read meter IP** | 0x0A=set+string / 0x0B=read (EEPROM 0x3500) | ⚠ | ❌ |
-| 0x22 | Config Byte 0x36b | u8 | ? | ❌ |
+| 0x22 | Control rate profile (parser key `ctrl_rate`) | u8 0–2 (EEPROM 0x36b) | ✓ | ❌ |
 | 0x23 | **Set generator enable/disable** | u8 (0/1) | ⚠ | ❌ |
 | 0x24 | VID read | subcmd | 📖 | ❌ |
-| 0x25 | Config U16 0x36e | u16 (BE) | ? | ❌ |
-| 0x26 | Config capacity factor | u8 | ? | ❌ |
+| 0x25 | Meter UDP port (parser key `shelly_port`) | u16 BE (EEPROM 0x36d marker, 0x36e) | ✓ | ❌ |
+| 0x26 | Control ratio (parser key `ctrl_ratio`) | u8 30–100 % (EEPROM 0x370) | ✓ | ❌ |
 | 0x27 | Power data batch | u8 count | 📖 | ❌ |
 | 0x28 | **Set local API enable + port** (local API = UDP JSON-RPC, **NOT** Modbus TCP; EEPROM 0x371/0x372) | u8 enable + u16 port | ✓ | ✓ |
 | 0x29 | **PEAK SHAVING** | u8 peak_state + int16 power(W) | ✓ | ✓ |
@@ -131,4 +136,4 @@ case 0x55:
 
 **Deliberately not integrated (not effective, see above):** 0x0E Auto work-mode change · 0x21 Meter IP · 0x23 Generator
 
-**Still open / low priority:** 0x20 Parallel operation (effective, but niche setup), various dev/config commands (0x0C, 0x1B, 0x1E, 0x22, 0x25, 0x26, 0x40, 0x43, 0x5A) — unverified.
+**Still open / low priority:** 0x20 Parallel operation (effective, but niche setup), various dev/config commands (0x0C, 0x1B, 0x40, 0x43, 0x5A) — unverified.

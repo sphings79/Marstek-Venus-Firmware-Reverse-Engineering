@@ -1,6 +1,6 @@
 # Marstek Venus Zertifizierung & Innenansichten – Rechercheergebnisse
 
-> 🇬🇧 English version: [cert_findings_de.md](cert_findings_de.md)
+> 🇬🇧 English version: [cert_findings.md](cert_findings.md)
 
 **Datum:** 2026-09-30  
 **Recherche:** Offizielle Zertifizierungs- und Regulatorydokumente mit Innenansichten oder Bauteilelisten für Marstek Venus D, Venus A, Venus E Home Batteries

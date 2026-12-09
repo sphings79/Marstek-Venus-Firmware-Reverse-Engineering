@@ -1,6 +1,6 @@
 # VNSD BMS — Diff Beta 117.7 → 118
 
-> 🇬🇧 English version: [VNSD_BMS_Diff_v1177_v118_de.md](VNSD_BMS_Diff_v1177_v118_de.md)
+> 🇬🇧 English version: [VNSD_BMS_Diff_v1177_v118.md](VNSD_BMS_Diff_v1177_v118.md)
 
 **Stand:** 2026-09-30.
 

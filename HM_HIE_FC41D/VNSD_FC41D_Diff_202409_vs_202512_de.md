@@ -1,6 +1,6 @@
 # VNSD FC41D – Diff Firmware 202409090159 (A04) ↔ 202512040647 (A05)
 
-> 🇬🇧 English version: [VNSD_FC41D_Diff_202409_vs_202512_de.md](VNSD_FC41D_Diff_202409_vs_202512_de.md)
+> 🇬🇧 English version: [VNSD_FC41D_Diff_202409_vs_202512.md](VNSD_FC41D_Diff_202409_vs_202512.md)
 
 Basis: Ghidra-Versionstracking (`/VNSD/FC41D/…`) + String-Diff beider entschlüsselter App-Images
 (`fc41d_decrypted/`, lokal, nicht im Repo). Beide Images: Quectel FC41D / Beken BK7231N, Image-Base 0x00010000.

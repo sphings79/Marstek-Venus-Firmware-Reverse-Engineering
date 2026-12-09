@@ -1,6 +1,6 @@
 # Control FW — Function Tracking (nach Themen)
 
-> 🇬🇧 English version: [VNSD_Control_FW_Function_Tracking_new_de.md](VNSD_Control_FW_Function_Tracking_new_de.md)
+> 🇬🇧 English version: [VNSD_Control_FW_Function_Tracking_new.md](VNSD_Control_FW_Function_Tracking_new.md)
 
 **Binary:** `VNSD-0_app_1492_0702_142136.bin` (v149.2)  
 **Gesamt benannte Funktionen (Ghidra, Stand 2026-07-09 nach Batch 20):** 1619

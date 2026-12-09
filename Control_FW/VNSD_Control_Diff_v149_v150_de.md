@@ -1,6 +1,6 @@
 # Diff-Tabelle Control v149 → v150 (Venus D) — Haupthop
 
-> 🇬🇧 English version: [VNSD_Control_Diff_v149_v150_de.md](VNSD_Control_Diff_v149_v150_de.md)
+> 🇬🇧 English version: [VNSD_Control_Diff_v149_v150.md](VNSD_Control_Diff_v149_v150.md)
 
 **Stand:** 2026-09-30. Beide Images mit korrekter Basis 0x08004800 in Ghidra, 100 % benannt.
 Dies ist der Hauptversions-Sprung v149 → v150. Dazwischen liegt die Beta **v149.2**, über die der

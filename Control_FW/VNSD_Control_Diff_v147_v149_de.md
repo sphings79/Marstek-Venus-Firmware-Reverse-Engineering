@@ -1,6 +1,6 @@
 # Diff-Tabelle Control v147 → v149 (Venus D) — Haupthop
 
-> 🇬🇧 English version: [VNSD_Control_Diff_v147_v149_de.md](VNSD_Control_Diff_v147_v149_de.md)
+> 🇬🇧 English version: [VNSD_Control_Diff_v147_v149.md](VNSD_Control_Diff_v147_v149.md)
 
 **Stand:** 2026-09-30. Beide Images mit Basis 0x08004800, alle Prüfschritte bestanden (`marstek_gates.py`, lokal, nicht im Repo).
 Adressen: v147 → v149. Funktionspaare über gleiche Namen (1906), instruktionsweise verglichen:

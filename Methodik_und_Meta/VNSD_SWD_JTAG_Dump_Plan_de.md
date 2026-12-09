@@ -1,6 +1,6 @@
 # SWD/JTAG-Dump-Plan — die letzten Verdrahtungs-Fragen schließen
 
-> 🇬🇧 English version: [VNSD_SWD_JTAG_Dump_Plan_de.md](VNSD_SWD_JTAG_Dump_Plan_de.md)
+> 🇬🇧 English version: [VNSD_SWD_JTAG_Dump_Plan.md](VNSD_SWD_JTAG_Dump_Plan.md)
 
 **Datum:** 16. August 2026
 **Zweck:** Alles Funktionale (Handler, Tasks, Feldnamen, Descriptor-Formate) ist statisch aus den
